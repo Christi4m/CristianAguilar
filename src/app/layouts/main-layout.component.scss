@@ -1,0 +1,17 @@
+// Main Layout Component Styles
+// Replicación exacta de MainLayout.styled.ts de React
+@import '../../styles/variables';
+
+.layout-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: $bg-secondary;
+}
+
+.main-content {
+  width: 100%;
+  flex: 1;
+  overflow: auto;
+}

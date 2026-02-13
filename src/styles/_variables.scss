@@ -1,0 +1,84 @@
+/**
+ * Variables de tema globales
+ * Replicando exactamente el tema de React (cristian-aguilar/theme.ts)
+ */
+
+// Colores principales (coinciden exactamente con React theme)
+$color-primary: #ffffff;
+$color-text-on-primary: #1b3262;
+$color-button-yellow: #f5dd71;
+$color-text: #111;
+
+// Colores de estado
+$color-success: #28a745;
+$color-error: #c33;
+$color-warning: #ffc107;
+$color-info: #17a2b8;
+
+// Colores de fondo
+$bg-primary: #ffffff;
+$bg-secondary: #f4f7f8;
+$bg-gray: #fafafa;
+$bg-button-reset: #ebecf2;
+
+// Colores de texto
+$color-text-primary: #111;
+$color-text-secondary: #333;
+$color-text-light: #666;
+$color-text-placeholder: #999;
+$color-white: #ffffff;
+
+// Bordes
+$border-color: #e0e0e0;
+$border-radius: 2px;
+$border-radius-lg: 10px;
+
+// Sombras (coinciden con React)
+$shadow-card: 0 2px 8px rgba(0, 0, 0, 0.1);
+$shadow-dropdown: 0 4px 12px rgba(0, 0, 0, 0.15);
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.15);
+
+// Espaciado
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xxl: 48px;
+
+// Tipografía
+$font-family-base:
+  -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+  "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+$font-family-code:
+  source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+
+$font-size-xs: 12px;
+$font-size-sm: 14px;
+$font-size-base: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 20px;
+$font-size-xxl: 24px;
+
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Breakpoints
+$breakpoint-mobile: 576px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 992px;
+$breakpoint-large: 1200px;
+
+// Transiciones
+$transition-fast: 150ms ease-in-out;
+$transition-base: 250ms ease-in-out;
+$transition-slow: 350ms ease-in-out;
+
+// Z-index
+$z-index-dropdown: 1000;
+$z-index-modal: 1050;
+$z-index-toast: 1100;
+$z-index-loader: 1200;

@@ -1,0 +1,106 @@
+// Products List Component Styles
+// Replicación exacta de ProductsList.styled.ts de React
+@import "../../../../../styles/variables";
+@import "../../../../../styles/mixins";
+
+.products-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+
+  @include mobile {
+    padding: 20px 16px;
+  }
+}
+
+.products-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.search-input {
+  padding: 12px 16px;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 300px;
+
+  @include mobile {
+    width: 100%;
+  }
+
+  &:focus {
+    border-color: $color-text-on-primary;
+  }
+
+  &::placeholder {
+    color: $color-text-placeholder;
+  }
+}
+
+.btn-primary {
+  padding: 12px 24px;
+  background: $color-button-yellow;
+  color: $color-text-primary;
+  border: none;
+  border-radius: $border-radius;
+  font-size: 14px;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+
+  &:hover {
+    background: #e6ce68;
+  }
+
+  @include mobile {
+    width: 100%;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: $spacing-xxl;
+  background: $bg-primary;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-card;
+
+  p {
+    font-size: $font-size-base;
+    color: $color-text-secondary;
+    margin-bottom: $spacing-lg;
+  }
+
+  .btn-primary {
+    padding: $spacing-md $spacing-lg;
+    background: $color-primary;
+    color: $color-text-primary;
+    border: none;
+    border-radius: $border-radius;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    @include transition(all);
+
+    &:hover {
+      background: $color-button-yellow;
+      transform: translateY(-2px);
+      @include box-shadow($shadow-md);
+    }
+  }
+}

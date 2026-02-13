@@ -1,0 +1,147 @@
+<div class="form-container">
+  <div class="form-card">
+    <h1 class="form-title">
+      {{ isEditMode() ? "Editar Producto" : "Crear Producto" }}
+    </h1>
+
+    <form
+      [formGroup]="productForm"
+      (ngSubmit)="onSubmit()"
+      class="product-form"
+      novalidate
+    >
+      <!-- Fila 1: ID y Nombre -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="id" class="form-label">ID</label>
+          <input
+            type="text"
+            id="id"
+            formControlName="id"
+            class="form-input"
+            [class.error]="getFieldError('id')"
+            (blur)="validateProductId()"
+            [readonly]="isEditMode()"
+            [attr.aria-invalid]="getFieldError('id') ? 'true' : null"
+            aria-required="true"
+          />
+          @if (getFieldError("id")) {
+            <span class="error-message" role="alert">{{
+              getFieldError("id")
+            }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="name" class="form-label">Nombre</label>
+          <input
+            type="text"
+            id="name"
+            formControlName="name"
+            class="form-input"
+            [class.error]="getFieldError('name')"
+            [attr.aria-invalid]="getFieldError('name') ? 'true' : null"
+            aria-required="true"
+          />
+          @if (getFieldError("name")) {
+            <span class="error-message" role="alert">{{
+              getFieldError("name")
+            }}</span>
+          }
+        </div>
+      </div>
+
+      <!-- Fila 2: Descripción -->
+      <div class="form-group">
+        <label for="description" class="form-label">Descripción</label>
+        <input
+          type="text"
+          id="description"
+          formControlName="description"
+          class="form-input"
+          [class.error]="getFieldError('description')"
+          [attr.aria-invalid]="getFieldError('description') ? 'true' : null"
+          aria-required="true"
+        />
+        @if (getFieldError("description")) {
+          <span class="error-message" role="alert">{{
+            getFieldError("description")
+          }}</span>
+        }
+      </div>
+
+      <!-- Fila 3: Logo -->
+      <div class="form-group">
+        <label for="logo" class="form-label">Logo</label>
+        <input
+          type="url"
+          id="logo"
+          formControlName="logo"
+          class="form-input"
+          [class.error]="getFieldError('logo')"
+          [attr.aria-invalid]="getFieldError('logo') ? 'true' : null"
+          aria-required="true"
+        />
+        @if (getFieldError("logo")) {
+          <span class="error-message" role="alert">{{
+            getFieldError("logo")
+          }}</span>
+        }
+      </div>
+
+      <!-- Fila 4: Fecha de Liberación y Fecha de Revisión -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="date_release" class="form-label">Fecha Liberación</label>
+          <input
+            type="date"
+            id="date_release"
+            formControlName="date_release"
+            class="form-input"
+            [class.error]="getFieldError('date_release')"
+            (blur)="validateReleaseDate()"
+          />
+          @if (getFieldError("date_release")) {
+            <span class="error-message">{{
+              getFieldError("date_release")
+            }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="date_revision" class="form-label">Fecha Revisión</label>
+          <input
+            type="date"
+            id="date_revision"
+            formControlName="date_revision"
+            class="form-input"
+            readonly
+            aria-readonly="true"
+          />
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="button-container">
+        <button
+          type="button"
+          class="btn-reset"
+          (click)="onReset()"
+          aria-label="Reset form"
+        >
+          Reiniciar
+        </button>
+        <button
+          type="submit"
+          class="btn-submit"
+          [disabled]="productForm.invalid || hasCustomErrors"
+          [attr.aria-disabled]="
+            productForm.invalid || hasCustomErrors ? 'true' : null
+          "
+        >
+          {{ isEditMode() ? "Actualizar" : "Enviar" }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,110 @@
+<div class="table-container">
+  <div class="table-wrapper">
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th class="center">Logo</th>
+          <th>Nombre del producto</th>
+          <th class="col-description">Descripción</th>
+          <th>Fecha de liberación</th>
+          <th>Fecha de reestructuración</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of products; track trackByProductId($index, product)) {
+          <tr>
+            <td class="center" data-label="Logo">
+              <div class="logo">
+                @if (product.logo && !hasImageError(product.id)) {
+                  <img
+                    [src]="product.logo"
+                    [alt]="product.name"
+                    (error)="onImageError(product.id)"
+                  />
+                } @else {
+                  <span>{{ product.name.charAt(0) }}</span>
+                }
+              </div>
+            </td>
+            <td data-label="Nombre">{{ product.name }}</td>
+            <td class="col-description" data-label="Descripción">
+              {{ product.description }}
+            </td>
+            <td data-label="Fecha liberación">
+              {{ formatDate(product.date_release) }}
+            </td>
+            <td data-label="Fecha revisión">
+              {{ formatDate(product.date_revision) }}
+            </td>
+            <td class="menu-cell" data-label="Acciones">
+              <button
+                class="menu-button"
+                type="button"
+                [attr.aria-label]="'Menú de acciones para ' + product.name"
+                (click)="toggleMenu(product.id)"
+              >
+                ⋮
+              </button>
+              @if (openMenuId === product.id) {
+                <div class="dropdown">
+                  <button
+                    type="button"
+                    class="dropdown-item"
+                    (click)="onEditClick(product)"
+                  >
+                    Editar
+                  </button>
+                  <button
+                    type="button"
+                    class="dropdown-item"
+                    (click)="onDeleteClick(product)"
+                  >
+                    Eliminar
+                  </button>
+                </div>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Footer con paginación (igual a React) -->
+  <div class="footer">
+    <div class="results-text">
+      {{ totalProducts }} Resultado{{ totalProducts !== 1 ? "s" : "" }}
+    </div>
+
+    <div class="pagination">
+      <select
+        class="select"
+        [value]="itemsPerPage"
+        (change)="onItemsPerPageChange(+$any($event.target).value)"
+      >
+        @for (option of pageSizeOptions; track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+
+      <button
+        class="pagination-button"
+        type="button"
+        (click)="onPageChange(currentPage - 1)"
+        [disabled]="currentPage === 1"
+      >
+        &lt;
+      </button>
+
+      <button
+        class="pagination-button"
+        type="button"
+        (click)="onPageChange(currentPage + 1)"
+        [disabled]="currentPage >= totalPages"
+      >
+        &gt;
+      </button>
+    </div>
+  </div>
+</div>

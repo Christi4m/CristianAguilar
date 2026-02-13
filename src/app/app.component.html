@@ -1,0 +1,18 @@
+<!-- App Component -->
+<!-- Equivalente al App.tsx del proyecto React -->
+<!-- Incluye Loader, Toast, ConfirmDialog y MainLayout -->
+
+<app-loader></app-loader>
+<app-toast></app-toast>
+
+@if (confirmDialogService.isOpen()) {
+  <app-confirm-dialog
+    [message]="confirmDialogService.config()!.message"
+    [confirmText]="confirmDialogService.config()!.confirmText!"
+    [cancelText]="confirmDialogService.config()!.cancelText!"
+    (confirm)="confirmDialogService.handleConfirm()"
+    (cancel)="confirmDialogService.handleCancel()"
+  ></app-confirm-dialog>
+}
+
+<app-main-layout></app-main-layout>

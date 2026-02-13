@@ -1,0 +1,21 @@
+<!-- Toast Component -->
+<!-- Equivalente al ToastComponent de React -->
+<div class="toast-container">
+  @for (toast of toasts(); track toast.id) {
+    <div class="toast-item" [attr.data-type]="toast.type">
+      <div class="toast-icon" [attr.data-type]="toast.type">
+        {{ getIcon(toast.type) }}
+      </div>
+      <div class="toast-message">
+        {{ toast.message }}
+      </div>
+      <button
+        class="toast-close"
+        (click)="removeToast(toast.id)"
+        aria-label="Cerrar notificación"
+      >
+        ✕
+      </button>
+    </div>
+  }
+</div>

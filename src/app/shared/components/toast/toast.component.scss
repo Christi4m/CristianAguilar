@@ -1,0 +1,134 @@
+/**
+ * Estilos del Toast
+ * Equivalente al Toast.styled.ts del proyecto React
+ */
+@import "../../../../styles/variables";
+@import "../../../../styles/mixins";
+
+.toast-container {
+  position: fixed;
+  top: 90px;
+  right: 20px;
+  z-index: $z-index-toast;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 400px;
+  pointer-events: none;
+
+  @include mobile {
+    left: 20px;
+    right: 20px;
+    max-width: none;
+  }
+}
+
+.toast-item {
+  background: $bg-primary;
+  padding: $spacing-md;
+  border-radius: $border-radius;
+  @include box-shadow($shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 300px;
+  pointer-events: auto;
+  animation: slideIn 0.3s ease forwards;
+
+  // Borde izquierdo según tipo
+  &[data-type="success"] {
+    border-left: 4px solid $color-success;
+  }
+
+  &[data-type="error"] {
+    border-left: 4px solid $color-error;
+  }
+
+  &[data-type="warning"] {
+    border-left: 4px solid $color-warning;
+  }
+
+  &[data-type="info"] {
+    border-left: 4px solid $color-info;
+  }
+}
+
+.toast-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  @include flex-center;
+  border-radius: 50%;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+
+  &[data-type="success"] {
+    background-color: lighten($color-success, 45%);
+    color: $color-success;
+  }
+
+  &[data-type="error"] {
+    background-color: lighten($color-error, 40%);
+    color: $color-error;
+  }
+
+  &[data-type="warning"] {
+    background-color: lighten($color-warning, 35%);
+    color: darken($color-warning, 10%);
+  }
+
+  &[data-type="info"] {
+    background-color: lighten($color-info, 40%);
+    color: $color-info;
+  }
+}
+
+.toast-message {
+  flex: 1;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  line-height: 1.5;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: $color-text-light;
+  @include flex-center;
+  border-radius: $border-radius;
+  @include transition(all, $transition-fast);
+
+  &:hover {
+    color: $color-text-primary;
+    background-color: $bg-secondary;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+// Animaciones
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}

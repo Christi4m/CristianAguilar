@@ -1,0 +1,10 @@
+<!-- Loader Component -->
+<!-- Equivalente al LoadingHandler de React -->
+@if (loading()) {
+  <div class="loader-container">
+    <div class="spinner" [style.border-top-color]="color"></div>
+    @if (label) {
+      <p class="loader-text" [style.color]="color">{{ label }}</p>
+    }
+  </div>
+}

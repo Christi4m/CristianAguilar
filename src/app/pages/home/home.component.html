@@ -1,0 +1,49 @@
+<div class="home-container">
+  <div class="hero">
+    <h1>Sistema de Gestión de Productos Financieros</h1>
+    <p class="subtitle">Aplicación Angular 17 - Replica del proyecto React</p>
+
+    <div class="actions">
+      <a routerLink="/products" class="btn btn-primary"> Ver Productos </a>
+    </div>
+  </div>
+
+  <div class="test-section">
+    <h2>Prueba de Componentes</h2>
+
+    <div class="test-group">
+      <h3>Toast Notifications</h3>
+      <div class="button-group">
+        <button class="btn btn-success" (click)="testToast('success')">
+          ✓ Success
+        </button>
+        <button class="btn btn-error" (click)="testToast('error')">
+          ✕ Error
+        </button>
+        <button class="btn btn-warning" (click)="testToast('warning')">
+          ⚠ Warning
+        </button>
+        <button class="btn btn-info" (click)="testToast('info')">ℹ Info</button>
+      </div>
+    </div>
+
+    <div class="test-group">
+      <h3>Loading State</h3>
+      <button class="btn btn-primary" (click)="testLoading()">
+        Probar Loading (2s)
+      </button>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>Stack Técnico</h2>
+    <ul class="tech-list">
+      <li>✅ Angular 17.3 (Standalone Components)</li>
+      <li>✅ TypeScript 5.4</li>
+      <li>✅ Signals (Estado Reactivo)</li>
+      <li>✅ SCSS (Estilos)</li>
+      <li>✅ HttpClient (API)</li>
+      <li>✅ Interceptores (Loading & Headers)</li>
+    </ul>
+  </div>
+</div>

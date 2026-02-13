@@ -1,0 +1,40 @@
+/**
+ * Estilos globales de la aplicación
+ * Basado en el proyecto React (cristian-aguilar)
+ */
+@import "styles/variables";
+@import "styles/mixins";
+
+// Reset
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+// Body
+body {
+  margin: 0;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  color: $color-text-primary;
+  background-color: $bg-secondary;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Code
+code {
+  font-family: $font-family-code;
+}
+
+// Root app container
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: $font-family-base;
+}

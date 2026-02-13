@@ -1,0 +1,154 @@
+@import "../../../styles/variables";
+@import "../../../styles/mixins";
+
+.home-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $spacing-xxl $spacing-lg;
+
+  @include mobile {
+    padding: $spacing-lg $spacing-md;
+  }
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: $spacing-xxl;
+
+  h1 {
+    font-size: $font-size-xxl * 1.5;
+    color: $color-text-on-primary;
+    margin-bottom: $spacing-md;
+    font-weight: $font-weight-bold;
+
+    @include mobile {
+      font-size: $font-size-xxl;
+    }
+  }
+
+  .subtitle {
+    font-size: $font-size-lg;
+    color: $color-text-secondary;
+    margin-bottom: $spacing-xl;
+  }
+
+  .actions {
+    @include flex-center;
+    gap: $spacing-md;
+  }
+}
+
+.test-section {
+  background: $bg-primary;
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-xl;
+  @include box-shadow($shadow-md);
+
+  h2 {
+    margin-bottom: $spacing-lg;
+    color: $color-text-on-primary;
+    font-size: $font-size-xl;
+  }
+
+  .test-group {
+    margin-bottom: $spacing-lg;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    h3 {
+      margin-bottom: $spacing-md;
+      color: $color-text-primary;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  .button-group {
+    display: flex;
+    gap: $spacing-sm;
+    flex-wrap: wrap;
+  }
+}
+
+.info-section {
+  background: $bg-primary;
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  @include box-shadow($shadow-md);
+
+  h2 {
+    margin-bottom: $spacing-lg;
+    color: $color-text-primary;
+    font-size: $font-size-xl;
+  }
+
+  .tech-list {
+    list-style: none;
+    padding: 0;
+
+    li {
+      padding: $spacing-sm 0;
+      font-size: $font-size-base;
+      color: $color-text-primary;
+      border-bottom: 1px solid $border-color;
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+}
+
+// Botones
+.btn {
+  padding: $spacing-md $spacing-lg;
+  border: none;
+  border-radius: $border-radius;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  @include transition(all, $transition-fast);
+  text-decoration: none;
+  display: inline-block;
+
+  &:hover {
+    transform: translateY(-2px);
+    @include box-shadow($shadow-lg);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &.btn-primary {
+    background: $color-primary;
+    color: $color-text-primary;
+
+    &:hover {
+      background: $color-button-yellow;
+    }
+  }
+
+  &.btn-success {
+    background: $color-success;
+    color: $color-white;
+  }
+
+  &.btn-error {
+    background: $color-error;
+    color: $color-white;
+  }
+
+  &.btn-warning {
+    background: $color-warning;
+    color: $color-text-primary;
+  }
+
+  &.btn-info {
+    background: $color-info;
+    color: $color-white;
+  }
+}

@@ -1,0 +1,47 @@
+<div class="products-page">
+  <div class="products-header">
+    <input
+      type="search"
+      class="search-input"
+      placeholder="Search..."
+      [value]="searchTerm()"
+      (input)="onSearchChange($any($event.target).value)"
+      aria-label="Search products"
+    />
+    <a routerLink="/products/new" class="btn-primary" role="button">
+      Agregar
+    </a>
+  </div>
+
+  @if (filteredProducts().length === 0 && searchTerm()) {
+    <div class="empty-state" role="status">
+      <p>No se encontraron productos con el término: "{{ searchTerm() }}"</p>
+    </div>
+  } @else if (products().length === 0) {
+    <div class="empty-state" role="status">
+      <p>No hay productos disponibles.</p>
+      <a routerLink="/products/new" class="btn btn-primary" role="button">
+        Crear primer producto
+      </a>
+    </div>
+  } @else {
+    <app-product-table
+      [products]="paginatedProducts()"
+      [itemsPerPage]="pageSize()"
+      [currentPage]="currentPage()"
+      [totalProducts]="filteredProducts().length"
+      (edit)="onEdit($event)"
+      (delete)="onDelete($event)"
+      (pageChange)="onPageChange($event)"
+      (itemsPerPageChange)="onPageSizeChange($event)"
+    ></app-product-table>
+  }
+
+  @if (isDeleteModalOpen()) {
+    <app-delete-modal
+      [product]="productToDelete()!"
+      (confirm)="onDeleteConfirm()"
+      (cancel)="closeDeleteModal()"
+    ></app-delete-modal>
+  }
+</div>

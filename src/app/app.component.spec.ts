@@ -1,0 +1,24 @@
+import { TestBed } from '@angular/core/testing';
+import { AppComponent } from './app.component';
+import { provideRouter } from '@angular/router';
+
+describe('AppComponent', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [AppComponent],
+      providers: [provideRouter([])],
+    }).compileComponents();
+  });
+
+  it('should create', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('should have the correct title', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    expect(fixture.componentInstance.title).toBe(
+      'Sistema de Gestión de Productos Financieros',
+    );
+  });
+});

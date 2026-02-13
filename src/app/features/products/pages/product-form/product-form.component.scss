@@ -1,0 +1,145 @@
+// Product Form Component Styles
+// Replicación exacta de ProductForm.styled.ts de React
+@import "../../../../../styles/variables";
+@import "../../../../../styles/mixins";
+
+.form-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.form-card {
+  background: $color-white;
+  border-radius: $border-radius;
+  box-shadow: $shadow-card;
+  padding: 40px;
+
+  @media (max-width: 768px) {
+    padding: 24px;
+  }
+}
+
+.form-title {
+  font-size: 24px;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  text-align: center;
+  margin-bottom: 32px;
+  margin-top: 0;
+}
+
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.form-input {
+  padding: 12px 16px;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  background-color: $color-white;
+  color: $color-text-primary;
+
+  &.error {
+    border-color: $color-error;
+  }
+
+  &:focus {
+    border-color: $color-text-on-primary;
+
+    &.error {
+      border-color: $color-error;
+    }
+  }
+
+  &[disabled],
+  &[readonly] {
+    background-color: #f5f5f5;
+    color: $color-text-placeholder;
+  }
+
+  &::placeholder {
+    color: $color-text-placeholder;
+  }
+}
+
+.error-message {
+  font-size: 12px;
+  color: $color-error;
+  margin-top: 4px;
+}
+
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.btn-base {
+  padding: 12px 32px;
+  border: none;
+  border-radius: $border-radius;
+  font-size: 14px;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 150px;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.btn-reset {
+  @extend .btn-base;
+  background-color: $bg-button-reset;
+  color: $color-text-primary;
+
+  &:hover:not(:disabled) {
+    background-color: #d9dbe5;
+  }
+}
+
+.btn-submit {
+  @extend .btn-base;
+  background-color: $color-button-yellow;
+  color: $color-text-primary;
+
+  &:hover:not(:disabled) {
+    background-color: #e6ce68;
+  }
+}
